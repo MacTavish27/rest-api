@@ -17,4 +17,27 @@ class Article extends Model
         'body',
         'author_id',
     ];
+
+    public function id(): string
+    {
+        return (string) $this->id;
+    }
+
+
+    public function title(): string
+    {
+        return (string) $this->title;
+    }
+
+
+    public function slug(): string
+    {
+        return (string) $this->slug;
+    }
+
+
+    public function body(): string
+    {
+        return (string) $this->body;
+    }
 }

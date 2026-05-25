@@ -41,7 +41,7 @@ return Application::configure(basePath: dirname(__DIR__))
                         'code' => '4405',
                         'link' => 'example.com/docs/errors/4405',
                     ]
-                ]);
+                ], 404);
             }
         });
     })->create();

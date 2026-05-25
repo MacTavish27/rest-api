@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class UsersTableSeeder extends Seeder
@@ -14,12 +13,12 @@ class UsersTableSeeder extends Seeder
     public function run(): void
     {
         $user = User::create([
-            'name'    => "John Doe",
-            'email'   => "john@example.com",
-            'password'  => bcrypt('password')
+            'name' => 'John Doe',
+            'email' => 'john@example.com',
+            'password' => bcrypt('password'),
         ]);
 
-        $user->createToken('JohnDoe')->plainTextToken;
+        $user->createToken('John Doe')->plainTextToken;
         User::factory()->count(5)->create();
     }
 }

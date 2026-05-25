@@ -25,7 +25,7 @@ class ArticleController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'title' => ['required', 'max:255', 'unique:articles'],
+            'title' => ['required', 'max:255', 'unique:articles,title'],
             'body'  => ['required', 'min:5'],
         ]);
 
@@ -57,7 +57,7 @@ class ArticleController extends Controller
     public function update(Request $request, Article $article)
     {
         $request->validate([
-            'title' => ['required', 'max:255', Rule::unique('articles')->ignore($article->title())],
+            'title' => ['sometimes', 'max:255', Rule::unique('articles')->ignore($article->title(), 'title')],
             'body'  => ['required', 'min:5'],
         ]);
 
@@ -81,6 +81,6 @@ class ArticleController extends Controller
     {
         $article->delete();
 
-        return response()->setStatusCode(204);
+        return response()->json(null, 204);
     }
 }
